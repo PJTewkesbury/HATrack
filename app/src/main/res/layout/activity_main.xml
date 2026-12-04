@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="HATrack"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/dozeNag"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFF59D"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:text="Battery optimisation is ON for HATrack. Tap ‘Allow background’ below for reliable updates."
+            android:textColor="#000"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Home Assistant Webhook URL"/>
+        <EditText
+            android:id="@+id/urlInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="https://ha.example.com/api/webhook/XXXXX"
+            android:inputType="textUri"
+            android:autofillHints="url"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:text="Device Name"/>
+        <EditText
+            android:id="@+id/deviceInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="my_phone"
+            android:inputType="text"
+            android:autofillHints="username"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:text="Slow heartbeat (min, ≥15)"/>
+        <EditText
+            android:id="@+id/intervalInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="60"
+            android:inputType="number"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:text="Moving interval (min, ≥15)"/>
+        <EditText
+            android:id="@+id/fastInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="15"
+            android:inputType="number"/>
+
+        <CheckBox
+            android:id="@+id/enabledCheck"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:text="Tracking enabled"/>
+
+        <CheckBox
+            android:id="@+id/beaconCheck"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Also advertise as iBeacon (room presence)"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:text="Pinned cert (PEM, optional)"/>
+        <EditText
+            android:id="@+id/certInput"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:gravity="top|start"
+            android:hint="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"
+            android:inputType="textMultiLine"/>
+
+        <Button
+            android:id="@+id/saveBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Save"/>
+
+        <Button
+            android:id="@+id/testBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Send location now"/>
+
+        <Button
+            android:id="@+id/batteryBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Allow background (disable battery optimisation)"/>
+
+        <Button
+            android:id="@+id/qrBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Show setup QR code"/>
+
+        <Button
+            android:id="@+id/logBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="View log"/>
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:textSize="12sp"
+            android:textColor="#777"
+            android:text="Once Save is tapped the app runs on its own in the background. You can close it. It restarts automatically after reboot."/>
+
+    </LinearLayout>
+</ScrollView>
